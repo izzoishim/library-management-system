@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Library Book Search</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" aria-label="Navigation">
+      <div class="brand">
+        <span class="brand-mark" aria-hidden="true">◈</span>
+        <span class="brand-name">readify</span>
+      </div>
+      <nav class="nav-list">
+        <span class="nav-item active">Catalog</span>
+        <span class="nav-item">Available</span>
+        <span class="nav-item">Categories</span>
+      </nav>
+    </aside>
+
+    <main class="main-panel">
+      <header class="topbar">
+        <div class="search-wrap">
+          <span class="search-icon" aria-hidden="true">⌕</span>
+          <input
+            id="search-input"
+            type="search"
+            placeholder="Search books by title, author, or category..."
+            autocomplete="off"
+          />
+        </div>
+        <div class="status-pill" id="result-count">0 available</div>
+      </header>
+
+      <section class="section">
+        <div class="section-head">
+          <h2>Categories</h2>
+        </div>
+        <div class="category-pills" id="category-pills"></div>
+      </section>
+
+      <section class="section">
+        <div class="section-head">
+          <h1>Available Books</h1>
+        </div>
+        <div class="book-grid" id="book-grid"></div>
+      </section>
+    </main>
+  </div>
+
+  <script src="search.js"></script>
+</body>
+</html>
