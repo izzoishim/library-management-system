@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PrimeShelf — Register Book</title>
+  <link rel="stylesheet" href="./style.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Left Sidebar -->
+    <aside class="sidebar">
+      <div class="brand">
+        <span class="brand-mark" aria-hidden="true">◆</span>
+        <span class="brand-name">PrimeShelf</span>
+      </div>
+  <nav class="nav-list">
+    <a href="index.html" class="nav-item active">Register Book</a>
+    <a href="search.html" class="nav-item">Search Catalog</a>
+  </nav>
+
+  <div class="sidebar-footer">v1.0.0</div>
+</aside>
+
+<!-- Main Area -->
+<div class="main-area">
+  <header class="topbar">
+    <div class="breadcrumb">
+      <span class="muted">Library Management</span> / <strong>Register Book</strong>
+    </div>
+    <div class="avatar" aria-hidden="true">PS</div>
+  </header>
+
+  <main class="content">
+    <!-- Registration Form Card -->
+    <section class="card">
+      <div class="card-header">
+        <h1>Book Registration Form</h1>
+        <p class="subtitle">Add a new book to the library catalog</p>
+      </div>
+
+      <form id="registration-form" novalidate>
+        <div class="form-grid">
+          <div class="form-group">
+            <label for="title">Book Title <span class="required">*</span></label>
+            <input
+              type="text"
+              id="title"
+              name="title"
+              required
+              placeholder="e.g., The Locked Ward"
+            />
+          </div>
+
+          <div class="form-group">
+            <label for="author">Author <span class="required">*</span></label>
+            <input
+              type="text"
+              id="author"
+              name="author"
+              required
+              placeholder="e.g., Sarah Pekkanen"
+            />
+          </div>
+
+          <div class="form-group">
+            <label for="category">Category <span class="required">*</span></label>
+            <select id="category" name="category" required>
+              <option value="">Select category (Mystery, Romance, Fiction...)</option>
+              <option value="Mystery">Mystery</option>
+              <option value="Romance">Romance</option>
+              <option value="Fiction">Fiction</option>
+              <option value="Philosophy">Philosophy</option>
+              <option value="Self-Help">Self-Help</option>
+              <option value="Programming">Programming</option>
+              <option value="Science">Science</option>
+              <option value="History">History</option>
+              <option value="Other">Other</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label for="isbn">ISBN</label>
+            <input
+              type="text"
+              id="isbn"
+              name="isbn"
+              placeholder="e.g., 978-0132350884"
+            />
+          </div>
+
+          <div class="form-group">
+            <label for="copies">Copies Available <span class="required">*</span></label>
+            <input
+              type="number"
+              id="copies"
+              name="copies"
+              min="1"
+              value="1"
+              required
+            />
+          </div>
+
+          <div class="form-group">
+            <label for="cover">Cover Image Path (optional)</label>
+            <input
+              type="text"
+              id="cover"
+              name="cover"
+              placeholder="e.g., covers/locked-ward.jpg"
+            />
+          </div>
+        </div>
+
+        <div id="form-feedback" class="feedback" role="status" aria-live="polite" hidden></div>
+
+        <div class="form-actions">
+          <button type="submit" class="btn-primary">Register Book</button>
+          <button type="button" id="clear-form" class="btn-secondary">Clear</button>
+        </div>
+      </form>
+    </section>
+
+    <!-- Recently Registered Books Table Card -->
+    <section class="card">
+      <div class="section-header">
+        <h2>Recently Registered Books</h2>
+        <span id="book-count" class="badge">0 books</span>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Title</th>
+              <th>Author</th>
+              <th>Category</th>
+              <th>ISBN</th>
+              <th>Copies</th>
+              <th>Action</th>
+            </tr>
+          </thead>
+          <tbody id="registered-books-body"></tbody>
+        </table>
+      </div>
+    </section>
+</main>
+</div>
+
+</div>
+  <script src="registration.js"></script>
+</body>
+</html>
+:::
