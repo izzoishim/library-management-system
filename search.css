@@ -257,4 +257,159 @@ body {
   text-decoration: none;
   color: inherit;
   display: block;
+}.cover-box {
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.book-cover-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.cover-fallback {
+  width: 100%;
+  height: 100%;
+  align-items: center;
+  justify-content: center;
+}
+.cover-box {
+  padding: 0;
+  overflow: hidden;
+}
+
+.book-cover-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: inherit;
+  display: block;
+}
+#book-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+  gap: 16px;
+}
+
+#book-grid .book-card {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 14px;
+}
+
+#book-grid .cover-box {
+  flex: 0 0 110px;
+  height: 150px;
+  padding: 0;
+  background: #f3f4f6 !important;
+  overflow: hidden;
+}
+
+#book-grid .book-cover-img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  border-radius: inherit;
+  display: block;
+}
+/* Polished PrimeShelf horizontal book cards */
+#book-grid {
+  display: grid !important;
+  grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  gap: 18px !important;
+}
+
+#book-grid .book-card {
+  display: flex !important;
+  flex-direction: row !important;
+  align-items: center !important;
+  gap: 18px !important;
+  padding: 16px !important;
+  border: 1px solid #e5e9f0 !important;
+  border-radius: 14px !important;
+  background: #ffffff !important;
+  box-shadow: 0 1px 2px rgba(16, 24, 40, 0.04) !important;
+  transition: transform 0.16s ease, box-shadow 0.16s ease, border-color 0.16s ease !important;
+}
+
+#book-grid .book-card:hover {
+  transform: translateY(-2px) !important;
+  border-color: #cbd5e1 !important;
+  box-shadow: 0 8px 20px rgba(15, 23, 42, 0.07) !important;
+}
+
+#book-grid .cover-box {
+  flex: 0 0 96px !important;
+  width: 96px !important;
+  height: 138px !important;
+  padding: 0 !important;
+  margin: 0 !important;
+  border-radius: 8px !important;
+  background: #f8fafc !important;
+  border: 1px solid #e2e8f0 !important;
+  overflow: hidden !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+}
+
+#book-grid .book-cover-img {
+  width: 100% !important;
+  height: 100% !important;
+  object-fit: contain !important;
+  display: block !important;
+}
+
+/* Stack badges, title, and author cleanly in the right column */
+#book-grid .book-card > :not(.cover-box) {
+  min-width: 0;
+}
+
+#book-grid .badge-row {
+  display: flex !important;
+  flex-wrap: wrap !important;
+  align-items: center !important;
+  gap: 8px !important;
+  margin-bottom: 10px !important;
+}
+
+#book-grid .book-title {
+  margin: 0 0 6px !important;
+  font-size: 1.05rem !important;
+  line-height: 1.3 !important;
+  font-weight: 700 !important;
+  color: #0f172a !important;
+}
+
+#book-grid .book-author {
+  margin: 0 !important;
+  font-size: 0.9rem !important;
+  line-height: 1.4 !important;
+  color: #64748b !important;
+}
+
+/* Make the right side a vertical stack without touching search.js */
+#book-grid .book-card {
+  flex-wrap: wrap !important;
+  align-content: center !important;
+}
+
+#book-grid .badge-row,
+#book-grid .book-title,
+#book-grid .book-author {
+  flex-basis: calc(100% - 114px) !important;
+  margin-left: auto !important;
+}
+
+/* Single column on narrower screens */
+@media (max-width: 960px) {
+  #book-grid {
+    grid-template-columns: 1fr !important;
+  }
 }

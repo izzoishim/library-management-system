@@ -1,10 +1,10 @@
 const DEFAULT_BOOKS = [
-  { title: "The Looked Ward", author: "Sarah Pekkanen", category: "Mystery", available: true },
-  { title: "Broken Country", author: "Clare Leslie Hall", category: "Romance", available: true },
-  { title: "My Friends", author: "Fredrik Backman", category: "Fiction", available: true },
-  { title: "1984", author: "George Orwell", category: "Philosophy", available: true },
-  { title: "The Bell Jar", author: "Sylvia Plath", category: "Fiction", available: true },
-  { title: "Clean Code", author: "Robert C. Martin", category: "Programming", available: false }
+  { title: "The Locked Ward", author: "Sarah Pekkanen", category: "Mystery", available: true, cover: "covers/The Locked Ward.jpg" },
+  { title: "Broken Country", author: "Clare Leslie Hall", category: "Romance", available: true, cover: "covers/Broken Country.jpg" },
+  { title: "My Friends", author: "Fredrik Backman", category: "Fiction", available: true, cover: "covers/My Friends.jpg" },
+  { title: "1984", author: "George Orwell", category: "Philosophy", available: true, cover: "covers/1984.jpg" },
+  { title: "The Bell Jar", author: "Sylvia Plath", category: "Fiction", available: true, cover: "covers/The Bell Jar.jpg" },
+  { title: "Clean Code", author: "Robert C. Martin", category: "Programming", available: false, cover: "covers/clean-code.jpg" }
 ];
 
 const COVER_GRADIENTS = [
@@ -93,14 +93,31 @@ function renderBooks(books) {
       .join("")
       .toUpperCase();
 
+    const safeTitle = escapeHtml(book.title || "Untitled");
+    const safeAuthor = escapeHtml(book.author || "Unknown Author");
+    const safeCategory = escapeHtml(book.category || "General");
+    const coverSrc = (book.cover || "").trim();
+
+    const coverHtml = coverSrc
+      ? `<div class="cover-box" style="background: ${gradient}">
+           <img
+             src="${escapeHtml(coverSrc)}"
+             alt="${safeTitle} cover"
+             class="book-cover-img"
+             onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
+           />
+           <span class="cover-fallback" style="display: none;">${escapeHtml(initials)}</span>
+         </div>`
+      : `<div class="cover-box" style="background: ${gradient}">${escapeHtml(initials)}</div>`;
+
     card.innerHTML = `
-      <div class="cover-box" style="background: ${gradient}">${initials}</div>
+      ${coverHtml}
       <div class="badge-row">
-        <span class="category-tag">${escapeHtml(book.category || "General")}</span>
+        <span class="category-tag">${safeCategory}</span>
         <span class="avail-tag">Available</span>
       </div>
-      <h3 class="book-title">${escapeHtml(book.title || "Untitled")}</h3>
-      <p class="book-author">${escapeHtml(book.author || "Unknown Author")}</p>
+      <h3 class="book-title">${safeTitle}</h3>
+      <p class="book-author">${safeAuthor}</p>
     `;
     grid.appendChild(card);
   });

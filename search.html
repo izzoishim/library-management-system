@@ -52,5 +52,22 @@
   </div>
 
   <script src="search.js"></script>
+  <div id="book-modal" class="book-modal-backdrop" hidden>
+  <div class="book-modal" role="dialog" aria-modal="true" aria-labelledby="modal-book-title">
+    <button type="button" id="close-book-modal" class="modal-close-btn" aria-label="Close">×</button>
+    <div class="book-modal-body">
+      <div class="book-modal-cover-wrap">
+        <img id="modal-book-cover" class="book-modal-cover" alt="" />
+      </div>
+      <div class="book-modal-info">
+        <div id="modal-book-badges" class="badge-row"></div>
+        <h2 id="modal-book-title"></h2>
+        <p id="modal-book-author" class="book-author"></p>
+        <p id="modal-book-summary" class="modal-summary"></p>
+        <button type="button" id="modal-toggle-avail" class="modal-action-btn"></button>
+      </div>
+    </div>
+  </div>
+</div>
 </body>
 </html>
