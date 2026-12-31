@@ -253,3 +253,8 @@ body {
     flex-direction: row;
   }
 }
+.nav-item {
+  text-decoration: none;
+  color: inherit;
+  display: block;
+}
